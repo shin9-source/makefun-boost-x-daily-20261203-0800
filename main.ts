@@ -40,6 +40,8 @@ if (posts.length < 1 || posts.length > 4) {
   throw new Error(`POSTS.json must list 1 to 4 posts, found ${posts.length}`);
 }
 
-const output = `${JSON.stringify({ posts }, null, 2)}\n`;
+// Copy the file byte for byte: the house reads POSTS.json from the
+// repository, so the output must be the same bytes, not a re-serialised
+// version of it. The parse above only guards against a malformed list.
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "POSTS.json"), output, "utf8");
+writeFileSync(join(outputDir, "POSTS.json"), raw, "utf8");
